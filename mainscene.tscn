@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dhgv88jqlte43"]
 
 [ext_resource type="Script" uid="uid://c00307yjdn0uk" path="res://mainscene.gd" id="1_wtdyi"]
+[ext_resource type="Texture2D" uid="uid://bainimsbre0h0" path="res://icon.svg" id="2_dn5c8"]
+[ext_resource type="Script" uid="uid://d0pqn6fvmmea1" path="res://camera_2d.gd" id="3_5lfti"]
 
 [node name="mainscene" type="Node2D" unique_id=1677771705]
 script = ExtResource("1_wtdyi")
@@ -16,7 +18,16 @@ grow_horizontal = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer" unique_id=292408332]
 layout_mode = 2
 
-[node name="ButtonClearLog" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=481442472]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/PanelContainer/VBoxContainer" unique_id=1640316207]
+layout_mode = 2
+
+[node name="CheckBoxCameraControls" type="CheckBox" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=651430283]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Allow Camera Controls"
+
+[node name="ButtonClearLog" type="Button" parent="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=481442472]
 layout_mode = 2
 text = "Clear Log"
 
@@ -29,4 +40,14 @@ size_flags_vertical = 3
 unique_name_in_owner = true
 layout_mode = 2
 
-[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/ButtonClearLog" to="." method="_on_button_clear_log_pressed"]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=485564572]
+position = Vector2(610, 430)
+texture = ExtResource("2_dn5c8")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1241735811]
+unique_name_in_owner = true
+position = Vector2(574, 329)
+script = ExtResource("3_5lfti")
+
+[connection signal="toggled" from="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/CheckBoxCameraControls" to="." method="_on_check_box_camera_controls_toggled"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/VBoxContainer/HBoxContainer/ButtonClearLog" to="." method="_on_button_clear_log_pressed"]

@@ -1,5 +1,6 @@
 extends Node2D
 
+## Appends a message to the log
 func log_msg(msg:String):
 	# prefix with timestamp (ms)
 	msg = str(Time.get_ticks_msec(), ": ", msg)
@@ -28,7 +29,13 @@ func _input(event: InputEvent) -> void:
 	
 	# TOUCHSCREEN
 	elif event is InputEventScreenTouch:
-		log_msg(str("Touch: index ", event.index, ", pos:", event.position, ", canceled:", event.canceled, ", double-tap:", event.double_tap, ", pressed:", event.pressed))
+		log_msg(str("ScreenTouch: index ", event.index, ", pos:", event.position, ", canceled:", event.canceled, ", double-tap:", event.double_tap, ", pressed:", event.pressed))
+	elif event is InputEventScreenDrag:
+		log_msg(str("ScreenDrag: index ", event.index, ", pressure: ", event.pressure, ", ..."))
 
 func _on_button_clear_log_pressed() -> void:
 	%event_log.text = ""
+
+## Toggles camera controls on/off
+func _on_check_box_camera_controls_toggled(toggled_on: bool) -> void:
+	%Camera2D.allow_camera_controls = toggled_on
